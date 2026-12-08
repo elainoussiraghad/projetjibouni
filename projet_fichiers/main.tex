@@ -52,6 +52,463 @@
 
 
 
+%================================================
+%                 PAGE DE GARDE
+%================================================
+
+\begin{titlepage}
+
+\newgeometry{
+    top=1.5cm,
+    bottom=1.5cm,
+    left=1.5cm,
+    right=1.5cm
+}
+
+\thispagestyle{empty}
+
+\begin{tikzpicture}[remember picture,overlay]
+
+\draw[navy,line width=1.5pt]
+([xshift=0.45cm,yshift=-0.45cm]current page.north west)
+rectangle
+([xshift=-0.45cm,yshift=0.45cm]current page.south east);
+
+\fill[navy]
+(current page.north west)
+-- ([xshift=3.1cm]current page.north west)
+-- ([yshift=-3.2cm]current page.north west)
+-- cycle;
+
+\fill[bluecover]
+(current page.north west)
+-- ([xshift=4.1cm]current page.north west)
+-- ([yshift=-2.6cm,xshift=-1.5cm]current page.north west)
+-- ([yshift=-3.8cm]current page.north west)
+-- cycle;
+
+\fill[navy]
+(current page.south east)
+-- ([xshift=-3.5cm]current page.south east)
+-- ([yshift=3.2cm]current page.south east)
+-- cycle;
+
+\fill[bluecover]
+(current page.south east)
+-- ([xshift=-4.3cm]current page.south east)
+-- ([yshift=2.5cm,xshift=1.5cm]current page.south east)
+-- ([yshift=3.6cm]current page.south east)
+-- cycle;
+
+\end{tikzpicture}
+
+\centering
+
+\vspace*{0.15cm}
+
+{\fontsize{15}{18}\selectfont
+\textbf{ROYAUME DU MAROC}\par}
+
+\vspace{0.35cm}
+
+{\fontsize{12}{15}\selectfont
+\textbf{Ministère de l'Enseignement Supérieur,}\\
+\textbf{de la Recherche Scientifique et de l'Innovation}\par}
+
+\vspace{0.45cm}
+
+\IfFileExists{logo.png}{
+    \includegraphics[width=2cm,height=2cm,keepaspectratio]{logo.png}
+}{
+    \vspace{0.5cm}
+}
+
+\vspace{0.2cm}
+
+{\fontsize{13}{16}\selectfont
+Université Ibn Zohr\\
+École Nationale des Technologies Avancées\par}
+
+\vspace{0.45cm}
+
+\textcolor{navy}{\rule{0.88\textwidth}{1.5pt}}
+
+\vspace{0.65cm}
+
+\colorbox{navy}{
+\parbox{0.88\textwidth}{
+\centering
+\vspace{0.15cm}
+{\fontsize{22}{26}\selectfont
+\color{white}\textbf{RAPPORT DE RECHERCHE}}
+\vspace{0.15cm}
+}}
+
+\vspace{0.45cm}
+
+{\fontsize{23}{27}\selectfont
+\textbf{\textcolor{navy}{La protection des données}}\\[0.15cm]
+\textbf{\textcolor{navy}{personnelles et le RGPD}}\par}
+
+\vspace{0.45cm}
+
+\IfFileExists{rgpd.png}{
+    \includegraphics[width=0.82\textwidth,height=4cm,
+    keepaspectratio]{rgpd.png}
+}{
+\begin{tikzpicture}
+\draw[lightblue,line width=2pt,rounded corners=12pt]
+(0,0) rectangle (12,3.5);
+\node[navy] at (6,1.75)
+{\fontsize{35}{40}\selectfont\textbf{RGPD}};
+\node[bluecover] at (6,0.8)
+{\Large Protection des données personnelles};
+\end{tikzpicture}
+}
+
+\vspace{0.5cm}
+
+\begin{minipage}[t]{0.47\textwidth}
+\raggedright
+
+\colorbox{navy}{
+\textcolor{white}{\textbf{\large Réalisé par :}}
+}
+
+\vspace{0.25cm}
+
+\begin{itemize}[leftmargin=0.5cm,itemsep=0.12cm]
+\item Malak AMHAICHE
+\item Imane NACIRI
+\item Raghad EL AINOUSSI
+\end{itemize}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\raggedright
+
+\colorbox{navy}{
+\textcolor{white}{\textbf{\large Encadré par :}}
+}
+
+\vspace{0.25cm}
+
+Pr. Ayoub JIBOUNI
+
+\vspace{0.35cm}
+
+\colorbox{navy}{
+\textcolor{white}{\textbf{Module :}}
+}
+
+\vspace{0.15cm}
+
+\small
+Outils numériques, programmation collaborative
+et culture digitale
+
+\vspace{0.3cm}
+
+\normalsize
+
+\colorbox{navy}{
+\textcolor{white}{\textbf{Filière :}}
+}
+
+APCI
+
+\end{minipage}
+
+\vfill
+
+\textcolor{navy}{\rule{0.2\textwidth}{1pt}}
+\hfill
+\colorbox{navy}{
+\parbox{0.55\textwidth}{
+\centering
+\color{white}
+\textbf{Année universitaire : 2026--2027}
+}}
+\hfill
+\textcolor{navy}{\rule{0.2\textwidth}{1pt}}
+
+\vspace{0.45cm}
+
+\end{titlepage}
+
+\restoregeometry
+\clearpage
+
+%================================================
+%                 PARTIE 1
+%================================================
+
+\begin{center}
+{\fontsize{20}{24}\selectfont
+\textbf{Partie 1 -- Généralités sur les données personnelles}}
+\end{center}
+
+\vspace{0.5cm}
+
+%================ INTRODUCTION ===================
+
+\section*{Introduction}
+
+Aujourd'hui, les technologies numériques occupent une place
+importante dans notre vie quotidienne. Lorsque nous utilisons
+les réseaux sociaux, les sites Internet, les applications ou
+les services en ligne, nous partageons de nombreuses
+informations personnelles.
+
+Ces informations sont appelées « données personnelles ».
+Leur protection est devenue essentielle, car leur mauvaise
+utilisation peut menacer notre vie privée et notre sécurité.
+
+C'est dans ce contexte que le RGPD (Règlement général sur
+la protection des données) a été mis en place afin de
+renforcer la protection des informations personnelles
+des individus.
+
+%================ SECTION 1 =====================
+
+\section{Définition et types de données personnelles}
+
+\subsection{Définition des données personnelles}
+
+Selon le RGPD, une donnée personnelle est toute information
+qui concerne une personne physique identifiée ou identifiable,
+directement ou indirectement.
+
+Cela signifie qu'une personne peut être reconnue grâce à
+une seule information ou grâce à plusieurs informations
+combinées.
+
+\textbf{Exemples de données personnelles :}
+
+\begin{table}[htbp]
+\centering
+\caption{Principaux types de données personnelles}
+\renewcommand{\arraystretch}{1.5}
+\small
+
+\begin{tabularx}{\textwidth}{
+|>{\columncolor{rowblue}\bfseries}p{4cm}|X|}
+\hline
+
+\rowcolor{navy}
+\textcolor{white}{Type de données}
+&
+\textcolor{white}{Exemples}
+\\
+\hline
+
+Données d'identification
+&
+Nom, prénom, date et lieu de naissance
+\\
+\hline
+
+Données de contact
+&
+Adresse personnelle, numéro de téléphone, adresse e-mail
+\\
+\hline
+
+Données numériques
+&
+Adresse IP, identifiant en ligne, cookies
+\\
+\hline
+
+Données visuelles
+&
+Photographie, vidéo, enregistrement vocal
+\\
+\hline
+
+Données de localisation
+&
+Position GPS, historique des déplacements
+\\
+\hline
+
+Données financières
+&
+Informations bancaires, transactions
+\\
+\hline
+
+\end{tabularx}
+\end{table}
+
+Par exemple, lorsqu'une personne crée un compte sur
+Facebook, Instagram ou un autre réseau social, elle fournit
+plusieurs informations qui permettent de l'identifier.
+
+Une photographie, une adresse IP ou un numéro de téléphone
+peut également être considéré comme une donnée personnelle
+lorsqu'il permet d'identifier une personne.
+
+\subsection{Les données personnelles sensibles}
+
+Certaines données sont particulièrement sensibles et
+nécessitent une protection renforcée.
+
+Elles comprennent notamment :
+
+\begin{itemize}
+    \item Les informations relatives à la santé ;
+    \item Les opinions politiques ;
+    \item Les convictions religieuses ou philosophiques ;
+    \item L'origine raciale ou ethnique ;
+    \item Les données génétiques et biométriques utilisées
+    pour identifier une personne ;
+    \item Les informations concernant la vie sexuelle ou
+    l'orientation sexuelle.
+\end{itemize}
+
+Le RGPD encadre particulièrement le traitement de ces
+données sensibles, notamment dans son article 9.
+
+%================ SECTION 2 ======================
+
+\section{Importance de la protection de la vie privée}
+
+La protection de la vie privée est essentielle dans notre
+société numérique. Chaque individu doit pouvoir contrôler
+les informations personnelles qu'il partage et savoir
+comment elles sont utilisées.
+
+Elle est importante pour plusieurs raisons :
+
+\subsection{Respecter la vie privée}
+
+Les informations personnelles ne doivent pas être utilisées
+ou diffusées sans respecter les règles applicables.
+Chaque personne a droit au respect de son intimité.
+
+\subsection{Protéger l'identité des individus}
+
+La protection des données permet d'éviter que des personnes
+malveillantes utilisent les informations d'autrui pour
+se faire passer pour elles.
+
+\subsection{Garantir la sécurité des informations}
+
+Les entreprises, les administrations et les organisations
+doivent prendre des mesures pour empêcher l'accès
+non autorisé aux données personnelles.
+
+\subsection{Renforcer la confiance numérique}
+
+Lorsque les utilisateurs savent que leurs informations
+sont protégées, ils peuvent utiliser les services numériques
+avec davantage de confiance.
+
+\subsection{Préserver les libertés individuelles}
+
+Les informations personnelles ne doivent pas être utilisées
+abusivement pour surveiller, manipuler ou discriminer
+les individus.
+
+Le RGPD impose notamment plusieurs principes :
+
+\begin{itemize}
+    \item Transparence ;
+    \item Limitation des finalités ;
+    \item Minimisation des données ;
+    \item Exactitude ;
+    \item Limitation de la conservation ;
+    \item Sécurité.
+\end{itemize}
+
+%================ SECTION 3 ======================
+
+\section{Risques liés à la mauvaise utilisation
+des données personnelles}
+
+La mauvaise utilisation des données personnelles peut
+entraîner plusieurs conséquences négatives pour les
+individus et les organisations.
+
+\subsection{Le vol d'identité}
+
+Une personne malveillante peut utiliser les informations
+personnelles d'un individu pour se faire passer pour lui
+et réaliser des démarches frauduleuses.
+
+\subsection{Les arnaques et les fraudes}
+
+Les données personnelles peuvent être utilisées pour
+envoyer de faux messages, créer de fausses offres ou
+tromper les utilisateurs afin d'obtenir d'autres
+informations.
+
+\subsection{La violation de la vie privée}
+
+La diffusion de photographies, de conversations privées
+ou d'informations confidentielles sans autorisation
+peut porter atteinte à la vie privée d'une personne.
+
+\subsection{Les pertes financières}
+
+Le vol ou l'utilisation frauduleuse d'informations
+financières peut provoquer des pertes d'argent et
+des problèmes économiques.
+
+\subsection{La discrimination}
+
+Certaines informations personnelles peuvent être
+utilisées de manière abusive pour traiter injustement
+une personne en raison de sa situation personnelle,
+de sa santé ou de ses convictions.
+
+\subsection{Les cyberattaques et les fuites de données}
+
+Les entreprises et les administrations peuvent être
+victimes de cyberattaques entraînant la divulgation,
+la modification ou la perte d'informations personnelles.
+
+%================ EXEMPLE =======================
+
+\subsection{Exemple concret}
+
+Imaginons qu'un utilisateur publie publiquement son
+numéro de téléphone, son adresse et plusieurs
+informations personnelles sur les réseaux sociaux.
+
+Une personne malveillante pourrait récupérer ces
+informations et les utiliser pour lui envoyer
+des messages frauduleux ou tenter d'usurper son identité.
+
+Cet exemple montre pourquoi il est important de faire
+attention aux informations que nous partageons
+sur Internet.
+
+%================ CONCLUSION =====================
+
+\section*{Conclusion}
+
+En conclusion, les données personnelles représentent
+une partie importante de notre identité numérique.
+Elles sont utilisées quotidiennement par les réseaux
+sociaux, les entreprises, les administrations et les
+différents services en ligne.
+
+Leur protection est donc indispensable pour préserver
+la vie privée, garantir la sécurité des individus et
+éviter les fraudes, les vols d'identité et les
+utilisations abusives.
+
+Le RGPD joue un rôle essentiel dans cette protection
+en imposant des règles aux organismes qui collectent
+et utilisent les données personnelles. Il rappelle
+que les informations personnelles doivent être
+traitées avec responsabilité et respect.
+
+\clearpage
+
 
 
 %================================================
